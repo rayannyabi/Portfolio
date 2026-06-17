@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rayan Nyabi — Étudiant BUT Informatique à Grenoble. Développeur full-stack Symfony / React. Recherche alternance dès septembre 2026.">
+<title>Rayan Nyabi — Développeur Full-Stack · Alternance Sept. 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0c10; --ink-2:#121419; --panel:#16181f; --line:#23262f;
+    --gold:#ab8137; --gold-soft:#c9a35c; --gold-dim:rgba(171,129,55,.14);
+    --paper:#e9e6dd; --muted:#8a8f9c; --green:#7fae6b; --field:#0d0e13;
+  }
+  html[data-theme="light"]{
+    --ink:#f4f1ea; --ink-2:#ece8de; --panel:#ffffff; --line:#ddd6c8;
+    --gold:#8a6726; --gold-soft:#9a7530; --gold-dim:rgba(138,103,38,.10);
+    --paper:#1c1a16; --muted:#6e6a60; --green:#4f7d3c; --field:#fbf9f4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--paper);font-family:'Archivo',sans-serif;
+    overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .5s,color .5s}
+  ::selection{background:var(--gold);color:#fff}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+    background:radial-gradient(120% 80% at 50% -10%, var(--gold-dim), transparent 60%)}
+  .grain{position:fixed;inset:-200%;z-index:2;pointer-events:none;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 8s steps(6) infinite}
+  html[data-theme="light"] .grain{opacity:.02}
+  @keyframes grain{0%{transform:translate(0,0)}50%{transform:translate(-4%,3%)}100%{transform:translate(2%,-2%)}}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative;z-index:3}
+
+  #boot{position:fixed;inset:0;z-index:50;background:var(--ink);display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+  #boot.done{opacity:0;visibility:hidden}
+  .terminal{width:min(620px,90vw);font-family:'JetBrains Mono',monospace;font-size:13.5px;color:var(--muted)}
+  .terminal .bar{display:flex;gap:7px;padding:11px 14px;background:var(--ink-2);border:1px solid var(--line);border-bottom:none;border-radius:9px 9px 0 0}
+  .terminal .bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+  .terminal .bar span{margin-left:10px;font-size:11.5px;letter-spacing:.04em}
+  .terminal .body{background:var(--field);border:1px solid var(--line);border-radius:0 0 9px 9px;padding:20px 18px;min-height:200px}
+  .terminal .ln{opacity:0;transform:translateY(4px);animation:lnIn .35s forwards}
+  .terminal .ln b{color:var(--gold-soft)} .terminal .ln .ok{color:var(--green)} .terminal .ln .arrow{color:var(--gold)}
+  @keyframes lnIn{to{opacity:1;transform:none}}
+  .cursor{display:inline-block;width:8px;height:15px;background:var(--gold);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+    padding:16px 28px;backdrop-filter:blur(10px);background:linear-gradient(var(--ink),transparent);
+    border-bottom:1px solid transparent;transition:border-color .3s,background .5s}
+  nav.scrolled{border-color:var(--line);background:color-mix(in srgb,var(--ink) 88%,transparent)}
+  nav .brand{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;color:var(--gold-soft)}
+  nav .brand b{color:var(--paper)}
+  nav .right{display:flex;align-items:center;gap:22px}
+  nav .links{display:flex;gap:24px;font-family:'Archivo Narrow';font-weight:600;font-size:14px;letter-spacing:.05em}
+  nav .links a{color:var(--muted);text-decoration:none;transition:color .2s;text-transform:uppercase}
+  nav .links a:hover{color:var(--gold-soft)}
+  .ctrls{display:flex;gap:8px}
+  .ctrl{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.05em;color:var(--paper);background:transparent;
+    border:1px solid var(--line);border-radius:100px;padding:7px 13px;cursor:pointer;transition:.25s;display:flex;align-items:center;gap:6px}
+  .ctrl:hover{border-color:var(--gold);color:var(--gold)}
+  @media(max-width:760px){nav .links{display:none}}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+  .reveal.in{opacity:1;transform:none}
+
+  header{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.22em;color:var(--gold);
+    text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .eyebrow::before{content:"";width:38px;height:1px;background:var(--gold)}
+  h1{font-family:'Archivo';font-weight:900;line-height:.92;letter-spacing:-.02em;font-size:clamp(48px,9vw,118px);text-transform:uppercase}
+  h1 .out{color:transparent;-webkit-text-stroke:1.4px var(--gold-soft);display:block}
+  .hero-sub{margin-top:30px;max-width:560px;font-size:18px;color:color-mix(in srgb,var(--paper) 85%,var(--muted));
+    line-height:1.65;font-family:'Archivo Narrow';font-weight:500}
+  .hero-sub b{color:var(--gold-soft);font-weight:700}
+  .hero-cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{font-family:'JetBrains Mono';font-size:13px;letter-spacing:.03em;text-decoration:none;padding:13px 22px;
+    border-radius:100px;transition:.25s;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px solid var(--line);color:var(--paper);background:transparent}
+  .btn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+  .btn.solid{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .btn.solid:hover{background:var(--gold-soft);color:#fff}
+  .hero-meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+  .chip{border:1px solid var(--line);padding:9px 14px;border-radius:100px;color:var(--muted);transition:.25s}
+  .chip:hover{border-color:var(--gold);color:var(--gold-soft);transform:translateY(-2px)}
+  .chip.prime{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+  .coord{position:absolute;right:0;top:128px;text-align:right;font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;color:var(--muted);line-height:2;border-right:1px solid var(--gold);padding-right:16px}
+  .coord b{color:var(--gold-soft)}
+  @media(max-width:1080px){.coord{display:none}}
+
+  section{padding:90px 0;position:relative}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:48px}
+  .sec-num{font-family:'JetBrains Mono';font-size:13px;color:var(--gold);letter-spacing:.1em}
+  .sec-title{font-family:'Archivo';font-weight:800;font-size:clamp(28px,4.5vw,44px);text-transform:uppercase;letter-spacing:-.01em;line-height:1}
+  .sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  .feature{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--panel),var(--ink-2));position:relative;margin-bottom:26px;transition:.4s}
+  .feature:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .feature::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:.4s;background:radial-gradient(600px 200px at var(--mx,50%) 0%, var(--gold-dim),transparent 70%)}
+  .feature:hover::after{opacity:1}
+  .feat-inner{padding:36px 36px 40px;position:relative;z-index:2}
+  .feat-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+  .feat-year{font-family:'JetBrains Mono';font-size:12px;color:var(--muted);letter-spacing:.1em}
+  .feat-badge{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;
+    border-radius:100px;border:1px solid var(--gold);color:var(--gold);background:var(--gold-dim);display:inline-flex;align-items:center;gap:7px}
+  .feat-badge .star{animation:spin 6s linear infinite;display:inline-block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .feat-name{font-family:'Archivo';font-weight:900;font-size:clamp(30px,5vw,52px);text-transform:uppercase;letter-spacing:-.02em;margin:18px 0 4px;line-height:.95}
+  .feat-tag{font-family:'Archivo Narrow';font-weight:600;color:var(--gold-soft);font-size:16px;letter-spacing:.03em}
+  .feat-desc{margin-top:18px;max-width:700px;color:color-mix(in srgb,var(--paper) 80%,var(--muted));font-family:'Archivo Narrow';font-weight:500;font-size:16.5px;line-height:1.6}
+  .feat-stack{margin-top:24px;display:flex;flex-wrap:wrap;gap:9px}
+  .feat-stack span{font-family:'JetBrains Mono';font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:6px 11px;border-radius:6px;transition:.2s}
+  .ghost-idx{position:absolute;top:-18px;right:24px;font-family:'Archivo';font-weight:900;font-size:160px;color:var(--paper);opacity:.025;line-height:1;z-index:1;pointer-events:none}
+  /* detailed split layout */
+  .feat-split{display:grid;grid-template-columns:1fr .92fr;gap:0;position:relative;z-index:2}
+  @media(max-width:840px){.feat-split{grid-template-columns:1fr}}
+  .feat-left{padding:36px 34px 38px}
+  .feat-right{border-left:1px solid var(--line);background:color-mix(in srgb,var(--field) 70%,transparent);padding:30px 30px 34px;display:flex;flex-direction:column;gap:22px;justify-content:center}
+  @media(max-width:840px){.feat-right{border-left:none;border-top:1px solid var(--line)}}
+  .block-label{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin:22px 0 9px;display:flex;align-items:center;gap:9px}
+  .block-label::before{content:"";width:18px;height:1px;background:var(--gold)}
+  .block-txt{font-family:'Archivo Narrow';font-weight:500;font-size:15.5px;line-height:1.62;color:color-mix(in srgb,var(--paper) 80%,var(--muted));max-width:520px}
+  .block-txt b{color:var(--gold-soft);font-weight:700}
+  .panel-cap{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;text-align:center;margin-top:4px}
+  /* result bars */
+  .bars{display:flex;flex-direction:column;gap:11px}
+  .bar-row{display:grid;grid-template-columns:84px 1fr 44px;align-items:center;gap:10px;font-family:'JetBrains Mono';font-size:11.5px;color:var(--muted)}
+  .bar-track{height:9px;background:var(--line);border-radius:100px;overflow:hidden}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));border-radius:100px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+  .bar-row .pct{color:var(--gold-soft);text-align:right;font-weight:500}
+  /* metric tiles */
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .metric{border:1px solid var(--line);border-radius:11px;padding:16px 15px;background:var(--ink-2)}
+  .metric .mn{font-family:'Archivo';font-weight:900;font-size:27px;color:var(--gold);line-height:1}
+  .metric .ml{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-top:7px;line-height:1.4}
+  /* project figures */
+  .feat-figure{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--field)}
+  .feat-figure img{display:block;width:100%;height:auto}
+  .feat-figure svg{display:block;width:100%;height:auto}
+  .fig-cap{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.06em;color:var(--muted);text-align:center;padding:8px 10px;border-top:1px solid var(--line);text-transform:uppercase}
+  .feat-gallery{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:720px){.feat-gallery{grid-template-columns:1fr}}
+  .feat-gallery .span2{grid-column:1 / -1}
+
+  /* ===== compact project cards ===== */
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.pgrid{grid-template-columns:1fr}}
+  .pcard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,var(--panel),var(--ink-2));padding:30px 30px 26px;cursor:pointer;transition:.35s}
+  .pcard:hover{border-color:var(--gold);transform:translateY(-5px)}
+  .pcard::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:.4s;
+    background:radial-gradient(500px 180px at var(--mx,50%) 0%,var(--gold-dim),transparent 70%)}
+  .pcard:hover::after{opacity:1}
+  .pcard-ghost{position:absolute;top:-14px;right:18px;font-family:'Archivo';font-weight:900;font-size:110px;color:var(--paper);opacity:.03;line-height:1;pointer-events:none}
+  .pcard-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;position:relative;z-index:2}
+  .pcard-year{font-family:'JetBrains Mono';font-size:11px;color:var(--muted);letter-spacing:.1em}
+  .pcard-name{font-family:'Archivo';font-weight:900;font-size:clamp(24px,3.4vw,34px);text-transform:uppercase;letter-spacing:-.02em;margin:16px 0 6px;line-height:1;position:relative;z-index:2}
+  .pcard-tag{font-family:'Archivo Narrow';font-weight:600;color:var(--gold-soft);font-size:15px;line-height:1.4;position:relative;z-index:2}
+  .pcard-stack{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:2}
+  .pcard-stack span{font-family:'JetBrains Mono';font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:6px}
+  .pcard-cta{display:inline-block;margin-top:20px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.05em;color:var(--gold);position:relative;z-index:2;transition:.2s}
+  .pcard:hover .pcard-cta{letter-spacing:.12em}
+
+  /* ===== modal ===== */
+  .modal-overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);
+    display:flex;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .modal-overlay.open{opacity:1;visibility:visible}
+  .modal{width:min(900px,100%);background:var(--ink-2);border:1px solid var(--line);border-radius:18px;
+    position:relative;transform:translateY(20px);transition:transform .35s;margin:auto}
+  .modal-overlay.open .modal{transform:none}
+  .modal-close{position:sticky;top:0;float:right;margin:16px 16px 0 0;width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--line);background:var(--ink);color:var(--paper);font-size:18px;cursor:pointer;z-index:5;transition:.2s;line-height:1}
+  .modal-close:hover{border-color:var(--gold);color:var(--gold);transform:rotate(90deg)}
+  .modal-body{padding:34px 38px 40px}
+  @media(max-width:560px){.modal-body{padding:26px 22px 30px}}
+  .modal-eyebrow{font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .modal h2{font-family:'Archivo';font-weight:900;font-size:clamp(30px,5vw,46px);text-transform:uppercase;letter-spacing:-.02em;line-height:.95;margin:16px 0 6px}
+  .modal .m-tag{font-family:'Archivo Narrow';font-weight:600;color:var(--gold-soft);font-size:17px}
+  .modal .m-stack{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .modal .m-stack span{font-family:'JetBrains Mono';font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:6px 11px;border-radius:6px}
+  .modal .m-label{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin:26px 0 10px;display:flex;align-items:center;gap:9px}
+  .modal .m-label::before{content:"";width:18px;height:1px;background:var(--gold)}
+  .modal .m-txt{font-family:'Archivo Narrow';font-weight:500;font-size:16px;line-height:1.65;color:color-mix(in srgb,var(--paper) 82%,var(--muted))}
+  .modal .m-txt b{color:var(--gold-soft);font-weight:700}
+  .modal .m-metrics{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:560px){.modal .m-metrics{grid-template-columns:1fr 1fr}}
+  .modal .m-metric{border:1px solid var(--line);border-radius:11px;padding:15px 14px;background:var(--ink)}
+  .modal .m-metric .mn{font-family:'Archivo';font-weight:900;font-size:25px;color:var(--gold);line-height:1}
+  .modal .m-metric .ml{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;margin-top:7px;line-height:1.4}
+  .modal .m-gallery{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.modal .m-gallery{grid-template-columns:1fr}}
+  .modal .m-bars{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+  .modal .m-bar-row{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:12px;font-family:'JetBrains Mono';font-size:12px;color:var(--muted)}
+  .modal .m-bar-row.avg{margin-top:4px}
+  .modal .m-bar-row.avg .lbl{color:var(--gold-soft)}
+  .modal .m-bar-track{height:9px;background:var(--line);border-radius:100px;overflow:hidden}
+  .modal .m-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));border-radius:100px}
+  .modal .m-bar-row .pct{color:var(--gold-soft);text-align:right;font-weight:500}
+  .modal .m-fig{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--field);cursor:zoom-in;transition:.25s}
+  .modal .m-fig:hover{border-color:var(--gold)}
+  .modal .m-fig.full{grid-column:1 / -1}
+  .modal .m-fig img{display:block;width:100%;height:auto}
+  .modal .m-fig .cap{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.05em;color:var(--muted);text-align:center;padding:7px 10px;border-top:1px solid var(--line);text-transform:uppercase}
+
+  /* ===== lightbox ===== */
+  .lightbox{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;
+    padding:30px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;cursor:zoom-out}
+  .lightbox.open{opacity:1;visibility:visible}
+  .lightbox img{max-width:96vw;max-height:92vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .lightbox-close{position:absolute;top:22px;right:26px;font-size:30px;color:#fff;background:none;border:none;cursor:pointer;opacity:.8}
+  .lightbox-close:hover{opacity:1}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--ink-2);transition:.3s;position:relative}
+  .card:hover{border-color:var(--gold-soft);background:var(--panel)}
+  .card .yr{font-family:'JetBrains Mono';font-size:12px;color:var(--gold);letter-spacing:.08em}
+  .card h4{font-family:'Archivo';font-weight:800;font-size:19px;margin:8px 0 8px;text-transform:uppercase;letter-spacing:-.01em}
+  .card p{font-family:'Archivo Narrow';font-weight:500;color:var(--muted);font-size:14.5px;line-height:1.55}
+  .card .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+  .card .tags span{font-family:'JetBrains Mono';font-size:10.5px;color:var(--gold-soft);opacity:.8}
+
+  .skillset{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:860px){.skillset{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.skillset{grid-template-columns:1fr}}
+  .skill-col{border-top:1px solid var(--gold);padding-top:18px}
+  .skill-col h5{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+  .skill-col ul{list-style:none}
+  .skill-col li{font-family:'Archivo Narrow';font-weight:500;font-size:15px;color:color-mix(in srgb,var(--paper) 82%,var(--muted));padding:7px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;transition:.2s}
+  .skill-col li:hover{color:var(--gold-soft);padding-left:6px}
+  .skill-col li .dot{color:var(--gold);opacity:.4;font-family:'JetBrains Mono';font-size:11px}
+
+  .now{border:1px solid var(--line);border-radius:16px;padding:40px;background:linear-gradient(135deg,var(--panel),var(--ink-2));position:relative;overflow:hidden}
+  .now::before{content:"";position:absolute;top:-40%;right:-10%;width:300px;height:300px;background:radial-gradient(circle,var(--gold-dim),transparent 70%)}
+  .now .label{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:9px}
+  .pulse{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,174,107,.5)}70%{box-shadow:0 0 0 11px rgba(127,174,107,0)}100%{box-shadow:0 0 0 0 rgba(127,174,107,0)}}
+  .now p{font-family:'Archivo Narrow';font-weight:500;font-size:18px;line-height:1.7;color:color-mix(in srgb,var(--paper) 85%,var(--muted));max-width:700px;position:relative;z-index:2}
+  .now p b{color:var(--gold-soft);font-weight:700}
+  .stat-row{display:flex;gap:40px;margin-top:32px;flex-wrap:wrap;position:relative;z-index:2}
+  .stat .n{font-family:'Archivo';font-weight:900;font-size:40px;color:var(--gold);line-height:1}
+  .stat .l{font-family:'JetBrains Mono';font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:6px}
+
+  .int-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:760px){.int-grid{grid-template-columns:1fr 1fr}}
+  .int{border:1px solid var(--line);border-radius:12px;padding:26px 22px;background:var(--ink-2);transition:.3s;text-align:left}
+  .int:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .int .ic{font-size:30px;display:block;margin-bottom:14px}
+  .int h6{font-family:'Archivo';font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px}
+  .int p{font-family:'Archivo Narrow';font-weight:500;font-size:13.5px;color:var(--muted);line-height:1.45}
+
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:start}
+  @media(max-width:820px){.contact-grid{grid-template-columns:1fr;gap:36px}}
+  .contact-intro p{font-family:'Archivo Narrow';font-weight:500;font-size:17px;line-height:1.7;color:color-mix(in srgb,var(--paper) 85%,var(--muted));margin-bottom:26px}
+  .contact-direct a{display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono';font-size:13.5px;color:var(--paper);text-decoration:none;padding:13px 0;border-bottom:1px solid var(--line);transition:.2s}
+  .contact-direct a:hover{color:var(--gold);padding-left:6px}
+  .contact-direct a .k{color:var(--gold);width:26px;font-weight:700}
+  form{display:flex;flex-direction:column;gap:14px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:520px){.frow{grid-template-columns:1fr}}
+  label{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:7px;display:block}
+  input,textarea{width:100%;background:var(--field);border:1px solid var(--line);border-radius:9px;padding:13px 14px;color:var(--paper);font-family:'Archivo Narrow';font-weight:500;font-size:15px;transition:.2s;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
+  .fmsg{font-family:'JetBrains Mono';font-size:12.5px;color:var(--green);min-height:18px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-family:'JetBrains Mono';font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+  footer b{color:var(--gold-soft)}
+  footer .social{display:flex;gap:16px}
+  footer .social a{color:var(--muted);text-decoration:none;transition:.2s}
+  footer .social a:hover{color:var(--gold)}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div id="boot">
+  <div class="terminal">
+    <div class="bar"><i></i><i></i><i></i><span>rayan@grenoble:~/portfolio</span></div>
+    <div class="body" id="bootBody"></div>
+  </div>
+</div>
+
+<nav id="nav">
+  <div class="brand"><b>RN</b> · nyabi.dev</div>
+  <div class="right">
+    <div class="links">
+      <a href="#projets" data-t="nav_projects">Projets</a>
+      <a href="#stack" data-t="nav_skills">Stack</a>
+      <a href="#parcours" data-t="nav_about">Parcours</a>
+      <a href="#contact" data-t="nav_contact">Contact</a>
+    </div>
+    <div class="ctrls">
+      <button class="ctrl" id="langBtn">EN</button>
+      <button class="ctrl" id="themeBtn"><span id="themeIcon">☀</span></button>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow reveal" data-t="hero_eyebrow">BUT Informatique · Réalisation d'applications</div>
+    <h1 class="reveal">Rayan<span class="out">Nyabi</span></h1>
+    <p class="hero-sub reveal" data-t="hero_sub">Développeur full-stack en 2ᵉ année à l'IUT2 Grenoble. Je conçois des applications web pensées pour des usages réels — de <b>WEAVE</b>, primée meilleur prototype 2026, au <b>dashboard de gestion de projets ENY</b> développé en stage.</p>
+    <div class="hero-cta reveal">
+      <a href="#projets" class="btn solid" data-t="cta_projects">Voir mes projets</a>
+      <a href="cv/CV-Rayan-Nyabi.pdf" download class="btn" data-t="cta_cv">↓ Télécharger mon CV</a>
+      <a href="Rythme-Alternance-Rayan-Nyabi.pdf" target="_blank" rel="noopener" class="btn" data-t="cta_rythme">📅 Rythme d'alternance</a>
+      <a href="#contact" class="btn" data-t="cta_contact">Me contacter</a>
+    </div>
+    <div class="hero-meta reveal">
+      <span class="chip prime" data-t="chip_award">★ Lauréat Meilleur Prototype 2026</span>
+      <span class="chip">Symfony · React</span>
+      <span class="chip" data-t="chip_avail">Recherche alternance · Sept. 2026</span>
+    </div>
+    <div class="coord reveal">
+      <div>GRENOBLE · 45.18°N</div>
+      <div data-t="coord_status">STATUS · <b>DISPONIBLE</b></div>
+      <div data-t="coord_lang">ANGLAIS C1 · ARABE</div>
+    </div>
+  </div>
+</header>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><span class="sec-title" data-t="sec_projects">Projets vedettes</span><span class="sec-line"></span></div>
+
+    <div class="pgrid">
+      <article class="pcard reveal" data-tilt data-project="eny">
+        <div class="pcard-ghost">ENY</div>
+        <div class="pcard-top"><span class="pcard-year" data-t="eny_year">2026 · STAGE</span><span class="feat-badge"><span class="star">✦</span> <span data-t="eny_badge">APP MÉTIER B2B</span></span></div>
+        <h3 class="pcard-name">ENY Project Dashboard</h3>
+        <p class="pcard-tag" data-t="eny_tag">SaaS / ERP de gestion de projets &amp; de staffing pour cabinet de conseil</p>
+        <div class="pcard-stack"><span>Symfony 7</span><span>React</span><span>MySQL</span><span>Docker</span><span>Gemini API</span></div>
+        <span class="pcard-cta" data-t="see_more">Voir le détail →</span>
+      </article>
+
+      <article class="pcard reveal" data-tilt data-project="weave">
+        <div class="pcard-ghost">★</div>
+        <div class="pcard-top"><span class="pcard-year" data-t="weave_year_s">2026 · PROJET IUT</span><span class="feat-badge"><span class="star">★</span> <span data-t="weave_badge">PRIMÉ</span></span></div>
+        <h3 class="pcard-name">WEAVE</h3>
+        <p class="pcard-tag" data-t="weave_tag">Application d'aide au quotidien pour les personnes âgées</p>
+        <div class="pcard-stack"><span>HTML/CSS</span><span>PHP</span><span>JavaScript</span><span>Lead Dev</span></div>
+        <span class="pcard-cta" data-t="see_more">Voir le détail →</span>
+      </article>
+
+      <article class="pcard reveal" data-tilt data-project="carnet">
+        <div class="pcard-ghost">SAE</div>
+        <div class="pcard-top"><span class="pcard-year" data-t="carnet_year_s">2025 · SAE S4</span><span class="feat-badge"><span class="star">✦</span> <span data-t="carnet_badge_s">CHEF DE PROJET</span></span></div>
+        <h3 class="pcard-name" data-t="carnet_name">Carnet de suivi de stage</h3>
+        <p class="pcard-tag" data-t="carnet_tag">Refonte qualité, conteneurisation Docker &amp; tests E2E d'une application existante</p>
+        <div class="pcard-stack"><span>Symfony 7</span><span>PostgreSQL</span><span>Docker</span><span>Cypress</span><span>Linear</span></div>
+        <span class="pcard-cta" data-t="see_more">Voir le détail →</span>
+      </article>
+
+      <article class="pcard reveal" data-tilt data-project="ml">
+        <div class="pcard-ghost">ML</div>
+        <div class="pcard-top"><span class="pcard-year" data-t="ml_year_s">2026 · MACHINE LEARNING</span><span class="feat-badge"><span class="star">✦</span> <span data-t="ml_badge">PRÉCISION 96%</span></span></div>
+        <h3 class="pcard-name" data-t="ml_name">Classification de Dépêches</h3>
+        <p class="pcard-tag" data-t="ml_tag">Classification automatique d'articles de presse par traitement du langage naturel</p>
+        <div class="pcard-stack"><span>Java</span><span>NLP</span><span>TF-IDF</span><span>KNN</span></div>
+        <span class="pcard-cta" data-t="see_more">Voir le détail →</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><span class="sec-title" data-t="sec_other">Autres réalisations</span><span class="sec-line"></span></div>
+    <div class="grid2">
+      <div class="card reveal"><div class="yr" data-t="c1_yr">2024 · PROJET IUT</div><h4 data-t="c1_h">Gestion de séminaires</h4><p data-t="c1_p">Application lourde Java de gestion d'événements — réservation de salles et de conférenciers — sur architecture MVC avec persistance des données.</p><div class="tags"><span>Java</span><span>POO</span><span>MVC</span></div></div>
+      <div class="card reveal"><div class="yr" data-t="c2_yr">2024 · PROJET IUT</div><h4 data-t="c2_h">Analyse de données texte</h4><p data-t="c2_p">Outil d'analyse statistique de texte (fréquences, occurrences) reposant sur des structures algorithmiques avancées.</p><div class="tags"><span>Java</span><span>Algorithmie</span><span>Data</span></div></div>
+      <div class="card reveal"><div class="yr" data-t="c3_yr">2024 · PROJET IUT</div><h4 data-t="c3_h">Base de données Bowling Club</h4><p data-t="c3_p">Conception complète d'une BDD (MCD / MLD) et requêtes SQL complexes pour la gestion d'un club.</p><div class="tags"><span>SQL</span><span>MCD/MLD</span><span>Modélisation</span></div></div>
+      <div class="card reveal"><div class="yr" data-t="c4_yr">2024 · PROJET IUT</div><h4 data-t="c4_h">Admin. système Linux</h4><p data-t="c4_p">Configuration complète d'une VM Debian 11 : partitionnement, gestion des utilisateurs et droits, services SSH et Apache.</p><div class="tags"><span>Linux</span><span>Debian</span><span>SSH/Apache</span></div></div>
+      <div class="card reveal"><div class="yr" data-t="c5_yr">2025 · PROJET PERSO</div><h4 data-t="c5_h">Refonte UI Spotify (Figma)</h4><p data-t="c5_p">Travail de maquettage et de design d'interface : refonte d'expérience et portfolio interactif.</p><div class="tags"><span>Figma</span><span>UI/UX</span><span>Design</span></div></div>
+      <div class="card reveal"><div class="yr" data-t="c6_yr">DEPUIS 2025 · INDÉPENDANT</div><h4 data-t="c6_h">Entrepreneur e-commerce</h4><p data-t="c6_p">Gestion complète d'une activité de vente de produits digitaux : logistique, relation client et gestion de stock.</p><div class="tags"><span>Business</span><span>Relation client</span><span>Autonomie</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03</span><span class="sec-title" data-t="sec_stack">Stack &amp; compétences</span><span class="sec-line"></span></div>
+    <div class="skillset">
+      <div class="skill-col reveal"><h5 data-t="sk1">Développement</h5><ul><li>React (Vite) <span class="dot">//</span></li><li>Symfony <span class="dot">//</span></li><li>Java <span class="dot">//</span></li><li>C++ <span class="dot">//</span></li><li>Node.js <span class="dot">//</span></li><li>Tests JUnit <span class="dot">//</span></li></ul></div>
+      <div class="skill-col reveal"><h5 data-t="sk2">Web &amp; Design</h5><ul><li>CSS / Tailwind <span class="dot">//</span></li><li data-t="sk2_1">Sites responsive <span class="dot">//</span></li><li data-t="sk2_2">Maquettage UI/UX <span class="dot">//</span></li><li data-t="sk2_3">Intégration web <span class="dot">//</span></li><li>SEO <span class="dot">//</span></li><li>Android <span class="dot">//</span></li></ul></div>
+      <div class="skill-col reveal"><h5 data-t="sk3">Données</h5><ul><li data-t="sk3_1">SQL avancé <span class="dot">//</span></li><li>PostgreSQL <span class="dot">//</span></li><li>MySQL <span class="dot">//</span></li><li>MCD / MLD / MPD <span class="dot">//</span></li><li data-t="sk3_2">Modélisation <span class="dot">//</span></li></ul></div>
+      <div class="skill-col reveal"><h5 data-t="sk4">DevOps &amp; Outils</h5><ul><li>Docker <span class="dot">//</span></li><li>Git Workflow <span class="dot">//</span></li><li>Azure <span class="dot">//</span></li><li>Linux <span class="dot">//</span></li><li>Scrum <span class="dot">//</span></li><li>Linear · Slack · Confluence <span class="dot">//</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04</span><span class="sec-title" data-t="sec_about">En ce moment</span><span class="sec-line"></span></div>
+    <div class="now reveal">
+      <div class="label"><span class="pulse"></span> <span data-t="now_label">Disponible — alternance dès septembre 2026</span></div>
+      <p data-t="now_p">Étudiant en <b>2ᵉ année de BUT Informatique</b> à l'IUT2 de Grenoble, parcours réalisation d'applications. Une pédagogie par projets qui m'a appris autant le code que le travail d'équipe et la tenue des délais. Je recherche une <b>alternance de 10 à 12 mois</b> pour mettre mes compétences Dev, Data et Web au service d'une vraie équipe produit.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="n">2026</div><div class="l" data-t="st1">PRIX MEILLEUR PROTOTYPE</div></div>
+        <div class="stat"><div class="n">C1</div><div class="l" data-t="st2">ANGLAIS</div></div>
+        <div class="stat"><div class="n">6+</div><div class="l" data-t="st3">PROJETS LIVRÉS</div></div>
+        <div class="stat"><div class="n">1</div><div class="l" data-t="st4">APP SAAS EN SOLO</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">05</span><span class="sec-title" data-t="sec_interests">Au-delà du code</span><span class="sec-line"></span></div>
+    <div class="int-grid">
+      <div class="int reveal"><span class="ic">🏀</span><h6 data-t="i1_h">Basket</h6><p data-t="i1_p">Jeu collectif, lecture du terrain et esprit d'équipe.</p></div>
+      <div class="int reveal"><span class="ic">🏋️</span><h6 data-t="i2_h">Musculation</h6><p data-t="i2_p">Discipline, régularité et dépassement de soi.</p></div>
+      <div class="int reveal"><span class="ic">🖥️</span><h6 data-t="i3_h">Montage PC &amp; Hardware</h6><p data-t="i3_p">Assemblage, optimisation et compréhension du matériel.</p></div>
+      <div class="int reveal"><span class="ic">🌍</span><h6 data-t="i4_h">Langues</h6><p data-t="i4_p">Anglais C1, arabe courant — à l'aise à l'international.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">06</span><span class="sec-title" data-t="sec_contact">Me contacter</span><span class="sec-line"></span></div>
+    <div class="contact-grid">
+      <div class="contact-intro reveal">
+        <p data-t="contact_intro">Je recherche une <b>alternance de 10 à 12 mois dès septembre 2026</b> en développement, data ou web. Si mon profil vous intéresse, écrivez-moi — je réponds rapidement.</p>
+        <div class="contact-direct">
+          <a href="mailto:rayanpro.nyabi@gmail.com"><span class="k">✉</span> rayanpro.nyabi@gmail.com</a>
+          <a href="tel:+33617426987"><span class="k">☎</span> 06 17 42 69 87</a>
+          <a href="https://www.linkedin.com/in/rayan-nyabi-1399a43a5" target="_blank" rel="noopener"><span class="k">in</span> linkedin.com/in/rayan-nyabi</a>
+          <a href="cv/CV-Rayan-Nyabi.pdf" download><span class="k">↓</span> <span data-t="contact_cv">Télécharger mon CV</span></a>
+          <a href="Rythme-Alternance-Rayan-Nyabi.pdf" target="_blank" rel="noopener"><span class="k">📅</span> <span data-t="contact_rythme">Rythme d'alternance (PDF)</span></a>
+        </div>
+      </div>
+      <div class="reveal">
+        <form id="contactForm">
+          <div class="frow">
+            <div><label data-t="f_name">Nom complet</label><input id="cName" type="text" required></div>
+            <div><label data-t="f_email">Email</label><input id="cEmail" type="email" required></div>
+          </div>
+          <div><label data-t="f_company">Entreprise (optionnel)</label><input id="cCo" type="text"></div>
+          <div><label data-t="f_msg">Votre message</label><textarea id="cMsg" rows="5" required></textarea></div>
+          <button type="submit" class="btn solid" style="justify-content:center" data-t="f_send">Envoyer le message</button>
+          <div class="fmsg" id="fmsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 RAYAN NYABI · GRENOBLE · <b>BUT INFORMATIQUE</b></span>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/rayan-nyabi-1399a43a5" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:rayanpro.nyabi@gmail.com">Email</a>
+      <a href="cv/CV-Rayan-Nyabi.pdf" download data-t="foot_cv">CV</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Fermer">&times;</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+<script>
+const FR={
+  nav_projects:"Projets",nav_skills:"Stack",nav_about:"Parcours",nav_contact:"Contact",
+  hero_eyebrow:"BUT Informatique · Réalisation d'applications",
+  hero_sub:'Développeur full-stack en 2ᵉ année à l\'IUT2 Grenoble. Je conçois des applications web pensées pour des usages réels — de <b>WEAVE</b>, primée meilleur prototype 2026, au <b>dashboard de gestion de projets ENY</b> développé en stage.',
+  cta_projects:"Voir mes projets",cta_cv:"↓ Télécharger mon CV",cta_rythme:"📅 Rythme d'alternance",contact_rythme:"Rythme d'alternance (PDF)",cta_contact:"Me contacter",
+  chip_award:"★ Lauréat Meilleur Prototype 2026",chip_avail:"Recherche alternance · Sept. 2026",
+  coord_status:"STATUS · <b>DISPONIBLE</b>",coord_lang:"ANGLAIS C1 · ARABE",
+  sec_projects:"Projets vedettes",
+  see_more:"Voir le détail →",weave_year_s:"2026 · PROJET IUT",carnet_year_s:"2025 · SAE S4",carnet_badge_s:"CHEF DE PROJET",ml_year_s:"2026 · MACHINE LEARNING",
+  lbl_ctx:"Contexte",lbl_role:"Mon rôle",
+  eny_year:"2026 · STAGE — CASABLANCA (FULL REMOTE)",eny_badge:"APPLICATION MÉTIER B2B",
+  eny_tag:"SaaS / ERP de gestion de projets & de staffing pour cabinet de conseil",
+  eny_ctx:'Mon cabinet de conseil avait besoin d\'un outil unique pour piloter projets, temps et budgets, là où plusieurs outils dispersés étaient utilisés. J\'ai développé l\'application <b>seul</b>, du modèle de données jusqu\'au déploiement.',
+  eny_role:'Conception de l\'architecture <b>API-First</b> (Symfony 7 / API Platform), du front React, du suivi du temps façon Clockify et du calcul automatique des budgets à partir des taux horaires. Mise en place de la sécurité (<b>JWT + 2FA</b>), du parsing de CV par IA pour le staffing, et optimisation du SEO du site de l\'entreprise.',
+  eny_m1:"Développeur (solo)",eny_m2:"Sécurité JWT",eny_m3:"Parsing de CV",eny_m4:"Budgets temps réel",eny_cap:"Pile technique & périmètre livré",
+  weave_year:"2026 · PROJET IUT — LEAD DEVELOPER",weave_badge:"PRIMÉ — MEILLEUR PROTOTYPE",
+  weave_tag:"Application d'aide au quotidien pour les personnes âgées",
+  weave_ctx:'Projet d\'équipe à l\'IUT : concevoir une solution numérique réellement utilisable par des personnes âgées, sur un sujet où l\'accessibilité prime sur la technique. Le prototype a été <b>élu meilleur de la promotion 2026</b>.',
+  weave_role:'En tant que <b>Lead Developer</b>, j\'ai porté l\'architecture full-stack et coordonné l\'équipe : suivi des médicaments, planning et liste de courses, autour d\'une interface ergonomique pensée pour des seniors (gros contrastes, parcours simplifiés).',
+  weave_m1:"Meilleur prototype",weave_m2:"Rôle développeur",weave_m3:"Modules clés",weave_m4:"Conçu pour seniors",weave_cap:"Distinction & périmètre du projet",weave_fig1:"Tableau de bord WEAVE — vue aidant",weave_fig2:"Architecture technique (Front / Back / Data)",weave_fig3:"Pipeline CI/CD & infrastructure",
+  ml_year:"2026 · MACHINE LEARNING",ml_badge:"PRÉCISION 96%",ml_name:"Classification de Dépêches",
+  ml_tag:"Classification automatique d'articles de presse par traitement du langage naturel",
+  ml_ctx:'Développement d\'un système de classification automatique d\'articles de presse utilisant des techniques de <b>traitement du langage naturel</b>. Le projet implémente une approche par sacs de mots avec validation croisée.',
+  ml_role:'Conception complète de l\'architecture et du pipeline ML. Implémentation de l\'algorithme <b>TF-IDF</b> pour la vectorisation des textes et optimisation des hyperparamètres <b>KNN</b>. Résultats : précision de <b>89 %</b> sur l\'ensemble de test, temps de traitement &lt; 200 ms par article, classifieur opérationnel sur 15+ catégories.',
+  ml_chart_cap:"Précision par catégorie (auto)",ml_cat1:"Sport",ml_cat2:"Politique",ml_cat3:"Culture",ml_cat4:"Sciences",ml_cat5:"Économie",ml_avg:"Moyenne",ml_cap:"Taux de réussite mesurés sur test.txt",
+  lbl_achievements:"Réalisations techniques",
+  carnet_year:"2025 · SAE S4 — IUT2 GRENOBLE · CHEF DE PROJET",carnet_badge:"REFONTE QUALITÉ · ÉQUIPE DE 6",carnet_name:"Carnet de suivi de stage",
+  carnet_tag:"Refonte qualité, conteneurisation Docker & tests E2E d'une application existante",
+  carnet_ctx:'Projet SAE S4 du BUT Informatique : améliorer la <b>qualité et les performances</b> d\'une application existante de gestion des stages, sans recréer son périmètre fonctionnel. L\'application était initialement instable (crashs Android, base non normalisée, environnement VM lourd).',
+  carnet_role:'<b>Chef de projet</b> d\'une équipe de 6 développeurs. Responsable de la conteneurisation Docker, de la rétroconception du modèle relationnel, des tests UI Cypress sur le back-office Symfony, et de la coordination via Linear (Kanban, lien Issues–Branches Git).',
+  carnet_m1:"Dévs encadrés",carnet_m2:"Services Docker",carnet_m3:"Base normalisée",carnet_m4:"Tests Cypress",carnet_cap:"Pilotage & réalisations techniques",
+  carnet_ach:'<b>Conteneurisation Docker complète</b> : 3 services orchestrés (PostgreSQL 18, PHP-FPM 8.4, Nginx) via docker-compose, suppression de la VM monolithique, déploiement instantané indépendant de l\'OS hôte. &nbsp;•&nbsp; <b>Refonte du schéma en 3ᵉ forme normale</b> : élimination des attributs multivalués, atomisation des rôles utilisateurs, clés composites garantissant l\'unicité métier des candidatures. &nbsp;•&nbsp; <b>Tests E2E Cypress</b> sur le back-office Symfony pour valider les parcours administrateur. &nbsp;•&nbsp; <b>Pilotage sur Linear</b> : vues Kanban filtrées par domaine, traçabilité Issue–Branche–Commit. &nbsp;→&nbsp; Application stable, déploiement reproductible en une commande, modèle de données prêt à évoluer et base prête pour une chaîne CI/CD GitLab.',
+  carnet_fig:"Architecture Docker, normalisation 3NF & tests E2E",
+  sec_other:"Autres réalisations",
+  c1_yr:"2024 · PROJET IUT",c1_h:"Gestion de séminaires",c1_p:"Application lourde Java de gestion d'événements — réservation de salles et de conférenciers — sur architecture MVC avec persistance des données.",
+  c2_yr:"2024 · PROJET IUT",c2_h:"Analyse de données texte",c2_p:"Outil d'analyse statistique de texte (fréquences, occurrences) reposant sur des structures algorithmiques avancées.",
+  c3_yr:"2024 · PROJET IUT",c3_h:"Base de données Bowling Club",c3_p:"Conception complète d'une BDD (MCD / MLD) et requêtes SQL complexes pour la gestion d'un club.",
+  c4_yr:"2024 · PROJET IUT",c4_h:"Admin. système Linux",c4_p:"Configuration complète d'une VM Debian 11 : partitionnement, gestion des utilisateurs et droits, services SSH et Apache.",
+  c5_yr:"2025 · PROJET PERSO",c5_h:"Refonte UI Spotify (Figma)",c5_p:"Travail de maquettage et de design d'interface : refonte d'expérience et portfolio interactif.",
+  c6_yr:"DEPUIS 2025 · INDÉPENDANT",c6_h:"Entrepreneur e-commerce",c6_p:"Gestion complète d'une activité de vente de produits digitaux : logistique, relation client et gestion de stock.",
+  sec_stack:"Stack & compétences",sk1:"Développement",sk2:"Web & Design",sk2_1:"Sites responsive",sk2_2:"Maquettage UI/UX",sk2_3:"Intégration web",sk3:"Données",sk3_1:"SQL avancé",sk3_2:"Modélisation",sk4:"DevOps & Outils",
+  sec_about:"En ce moment",now_label:"Disponible — alternance dès septembre 2026",
+  now_p:'Étudiant en <b>2ᵉ année de BUT Informatique</b> à l\'IUT2 de Grenoble, parcours réalisation d\'applications. Une pédagogie par projets qui m\'a appris autant le code que le travail d\'équipe et la tenue des délais. Je recherche une <b>alternance de 10 à 12 mois</b> pour mettre mes compétences Dev, Data et Web au service d\'une vraie équipe produit.',
+  st1:"PRIX MEILLEUR PROTOTYPE",st2:"ANGLAIS",st3:"PROJETS LIVRÉS",st4:"APP SAAS EN SOLO",
+  sec_interests:"Au-delà du code",
+  i1_h:"Basket",i1_p:"Jeu collectif, lecture du terrain et esprit d'équipe.",
+  i2_h:"Musculation",i2_p:"Discipline, régularité et dépassement de soi.",
+  i3_h:"Montage PC & Hardware",i3_p:"Assemblage, optimisation et compréhension du matériel.",
+  i4_h:"Langues",i4_p:"Anglais C1, arabe courant — à l'aise à l'international.",
+  sec_contact:"Me contacter",
+  contact_intro:'Je recherche une <b>alternance de 10 à 12 mois dès septembre 2026</b> en développement, data ou web. Si mon profil vous intéresse, écrivez-moi — je réponds rapidement.',
+  contact_cv:"Télécharger mon CV",foot_cv:"CV",
+  f_name:"Nom complet",f_email:"Email",f_company:"Entreprise (optionnel)",f_msg:"Votre message",f_send:"Envoyer le message"
+};
+const EN={
+  nav_projects:"Projects",nav_skills:"Stack",nav_about:"About",nav_contact:"Contact",
+  hero_eyebrow:"BUT Computer Science · Application Development",
+  hero_sub:'Second-year full-stack developer at IUT2 Grenoble. I build web applications designed for real use — from <b>WEAVE</b>, awarded best prototype 2026, to the <b>ENY project management dashboard</b> built during my internship.',
+  cta_projects:"View my projects",cta_cv:"↓ Download my CV",cta_rythme:"📅 Work/study schedule",contact_rythme:"Work/study schedule (PDF)",cta_contact:"Get in touch",
+  chip_award:"★ Best Prototype Award 2026",chip_avail:"Seeking apprenticeship · Sept. 2026",
+  coord_status:"STATUS · <b>AVAILABLE</b>",coord_lang:"ENGLISH C1 · ARABIC",
+  sec_projects:"Featured projects",
+  see_more:"View details →",weave_year_s:"2026 · IUT PROJECT",carnet_year_s:"2025 · SAE S4",carnet_badge_s:"PROJECT LEAD",ml_year_s:"2026 · MACHINE LEARNING",
+  lbl_ctx:"Context",lbl_role:"My role",
+  eny_year:"2026 · INTERNSHIP — CASABLANCA (FULL REMOTE)",eny_badge:"B2B BUSINESS APP",
+  eny_tag:"SaaS / ERP for project management & staffing in a consulting firm",
+  eny_ctx:'The consulting firm needed a single tool to manage projects, time and budgets, replacing several scattered tools. I built the application <b>on my own</b>, from the data model to deployment.',
+  eny_role:'Designed the <b>API-First</b> architecture (Symfony 7 / API Platform), the React front end, Clockify-style time tracking and automatic budget calculation from hourly rates. Implemented security (<b>JWT + 2FA</b>), AI-powered CV parsing for staffing, and optimized the SEO of the company website.',
+  eny_m1:"Developer (solo)",eny_m2:"JWT security",eny_m3:"CV parsing",eny_m4:"Real-time budgets",eny_cap:"Tech stack & delivered scope",
+  weave_year:"2026 · IUT PROJECT — LEAD DEVELOPER",weave_badge:"AWARDED — BEST PROTOTYPE",
+  weave_tag:"Daily-living assistance app for elderly people",
+  weave_ctx:'An IUT team project: design a digital solution genuinely usable by elderly people, on a topic where accessibility matters more than raw tech. The prototype was <b>voted best of the 2026 cohort</b>.',
+  weave_role:'As <b>Lead Developer</b>, I owned the full-stack architecture and coordinated the team: medication tracking, planning and shopping lists, around an ergonomic interface designed for seniors (high contrast, simplified flows).',
+  weave_m1:"Best prototype",weave_m2:"Developer role",weave_m3:"Key modules",weave_m4:"Built for seniors",weave_cap:"Award & project scope",weave_fig1:"WEAVE dashboard — helper view",weave_fig2:"Technical architecture (Front / Back / Data)",weave_fig3:"CI/CD pipeline & infrastructure",
+  ml_year:"2026 · MACHINE LEARNING",ml_badge:"96% ACCURACY",ml_name:"News Dispatch Classification",
+  ml_tag:"Automatic classification of press articles using natural language processing",
+  ml_ctx:'Development of an automatic classification system for press articles using <b>natural language processing</b> techniques. The project implements a bag-of-words approach with cross-validation.',
+  ml_role:'Full design of the architecture and ML pipeline. Implemented the <b>TF-IDF</b> algorithm for text vectorization and tuned the <b>KNN</b> hyperparameters. Results: <b>89%</b> accuracy on the test set, processing time &lt; 200 ms per article, classifier operational across 15+ categories.',
+  ml_chart_cap:"Accuracy by category (auto)",ml_cat1:"Sport",ml_cat2:"Politics",ml_cat3:"Culture",ml_cat4:"Science",ml_cat5:"Economy",ml_avg:"Average",ml_cap:"Success rates measured on test.txt",
+  lbl_achievements:"Technical achievements",
+  carnet_year:"2025 · SAE S4 — IUT2 GRENOBLE · PROJECT LEAD",carnet_badge:"QUALITY REFACTOR · TEAM OF 6",carnet_name:"Internship Logbook",
+  carnet_tag:"Quality refactor, Docker containerization & E2E testing of an existing app",
+  carnet_ctx:'BUT Computer Science SAE S4 project: improve the <b>quality and performance</b> of an existing internship-management app without recreating its functional scope. The app was initially unstable (Android crashes, unnormalized database, heavy VM environment).',
+  carnet_role:'<b>Project lead</b> of a 6-developer team. Responsible for Docker containerization, reverse-engineering the relational model, Cypress UI tests on the Symfony back office, and coordination via Linear (Kanban, Issue–Git branch linking).',
+  carnet_m1:"Devs led",carnet_m2:"Docker services",carnet_m3:"Normalized DB",carnet_m4:"Cypress tests",carnet_cap:"Management & technical work",
+  carnet_ach:'<b>Full Docker containerization</b>: 3 orchestrated services (PostgreSQL 18, PHP-FPM 8.4, Nginx) via docker-compose, removing the monolithic VM, instant host-independent deployment. &nbsp;•&nbsp; <b>Schema refactor to 3rd normal form</b>: removed multivalued attributes, atomized user roles, composite keys enforcing business uniqueness of applications. &nbsp;•&nbsp; <b>Cypress E2E tests</b> on the Symfony back office to validate admin flows. &nbsp;•&nbsp; <b>Project steering on Linear</b>: Kanban views filtered by domain, Issue–Branch–Commit traceability. &nbsp;→&nbsp; Stable app, reproducible one-command deployment, evolvable data model, ready for a GitLab CI/CD pipeline.',
+  carnet_fig:"Docker architecture, 3NF normalization & E2E tests",
+  sec_other:"Other work",
+  c1_yr:"2024 · IUT PROJECT",c1_h:"Seminar management",c1_p:"Heavy Java application for event management — booking rooms and speakers — on an MVC architecture with data persistence.",
+  c2_yr:"2024 · IUT PROJECT",c2_h:"Text data analysis",c2_p:"Statistical text analysis tool (frequencies, occurrences) built on advanced algorithmic structures.",
+  c3_yr:"2024 · IUT PROJECT",c3_h:"Bowling Club database",c3_p:"Complete database design (CDM / LDM) and complex SQL queries to manage a club.",
+  c4_yr:"2024 · IUT PROJECT",c4_h:"Linux system administration",c4_p:"Full setup of a Debian 11 VM: partitioning, user and permission management, SSH and Apache services.",
+  c5_yr:"2025 · PERSONAL",c5_h:"Spotify UI redesign (Figma)",c5_p:"Interface mockup and design work: experience redesign and interactive portfolio.",
+  c6_yr:"SINCE 2025 · FREELANCE",c6_h:"E-commerce entrepreneur",c6_p:"End-to-end management of a digital-products business: logistics, customer relations and stock management.",
+  sec_stack:"Stack & skills",sk1:"Development",sk2:"Web & Design",sk2_1:"Responsive sites",sk2_2:"UI/UX mockups",sk2_3:"Web integration",sk3:"Data",sk3_1:"Advanced SQL",sk3_2:"Modeling",sk4:"DevOps & Tools",
+  sec_about:"Right now",now_label:"Available — apprenticeship from September 2026",
+  now_p:'Second-year <b>BUT Computer Science</b> student at IUT2 Grenoble, application-development track. A project-based curriculum that taught me as much about code as about teamwork and meeting deadlines. I\'m looking for a <b>10–12 month apprenticeship</b> to put my Dev, Data and Web skills to work in a real product team.',
+  st1:"BEST PROTOTYPE AWARD",st2:"ENGLISH",st3:"PROJECTS SHIPPED",st4:"SOLO SAAS APP",
+  sec_interests:"Beyond the code",
+  i1_h:"Basketball",i1_p:"Team play, reading the court and team spirit.",
+  i2_h:"Strength training",i2_p:"Discipline, consistency and self-improvement.",
+  i3_h:"PC building & Hardware",i3_p:"Assembly, optimization and understanding the hardware.",
+  i4_h:"Languages",i4_p:"English C1, fluent Arabic — comfortable internationally.",
+  sec_contact:"Get in touch",
+  contact_intro:'I\'m looking for a <b>10–12 month apprenticeship from September 2026</b> in development, data or web. If my profile interests you, drop me a line — I reply quickly.',
+  contact_cv:"Download my CV",foot_cv:"CV",
+  f_name:"Full name",f_email:"Email",f_company:"Company (optional)",f_msg:"Your message",f_send:"Send message"
+};
+let lang='fr';
+function applyLang(){
+  const dict=lang==='fr'?FR:EN;
+  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(dict[k]!==undefined)el.innerHTML=dict[k];});
+  document.documentElement.lang=lang;
+  document.getElementById('langBtn').textContent=lang==='fr'?'EN':'FR';
+}
+document.getElementById('langBtn').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';applyLang();});
+
+const themeBtn=document.getElementById('themeBtn'),themeIcon=document.getElementById('themeIcon');
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);themeIcon.textContent=t==='light'?'☾':'☀';}
+let theme='dark';
+themeBtn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';setTheme(theme);});
+
+(function(){
+  const lines=[
+    {t:'<b>$</b> npm run build --portfolio',d:0},
+    {t:'<span class="arrow">→</span> compiling profile <span style="color:#8a8f9c">[rayan.nyabi]</span>',d:380},
+    {t:'<span class="ok">✓</span> stack ......... Symfony · React · SQL',d:700},
+    {t:'<span class="ok">✓</span> projets ....... WEAVE (primé) · ENY · Carnet · ML',d:1000},
+    {t:'<span class="ok">✓</span> status ........ disponible · alternance 2026',d:1300},
+    {t:'<span class="arrow">→</span> build successful in 1.4s',d:1650},
+    {t:'<b>$</b> open portfolio<span class="cursor"></span>',d:1950},
+  ];
+  const body=document.getElementById('bootBody');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish(0);return;}
+  lines.forEach(l=>setTimeout(()=>{const el=document.createElement('div');el.className='ln';el.innerHTML=l.t;body.appendChild(el);},l.d));
+  finish(2550);
+  function finish(d){setTimeout(()=>{document.getElementById('boot').classList.add('done');kick();},d);}
+})();
+
+function kick(){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i,6)*60)+'ms';io.observe(el);});
+  document.querySelectorAll('header .reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),120+i*90));
+  // animate ML result bars when visible
+  const barWrap=document.getElementById('mlBars');
+  if(barWrap){
+    const bio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+      barWrap.querySelectorAll('.bar-fill').forEach((b,i)=>setTimeout(()=>b.style.width=b.getAttribute('data-w')+'%',i*120));
+      bio.unobserve(e.target);
+    }});},{threshold:.3});
+    bio.observe(barWrap);
+  }
+}
+
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+document.querySelectorAll('[data-tilt]').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');}));
+
+document.getElementById('contactForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=cName.value.trim(),em=cEmail.value.trim(),co=cCo.value.trim(),m=cMsg.value.trim();
+  if(!n||!em||!m){fmsg.style.color='var(--gold)';fmsg.textContent=lang==='fr'?'Merci de remplir les champs requis.':'Please fill in the required fields.';return;}
+  fmsg.style.color='var(--muted)';fmsg.textContent=lang==='fr'?'Envoi en cours…':'Sending…';
+  try{
+    const res=await fetch('https://formspree.io/f/xvznnbow',{
+      method:'POST',
+      headers:{'Accept':'application/json'},
+      body:JSON.stringify({name:n,email:em,company:co,message:m,_subject:'Contact portfolio — '+n})
+    });
+    if(res.ok){
+      fmsg.style.color='var(--green)';fmsg.textContent=lang==='fr'?'Message envoyé, merci ! Je vous réponds vite.':'Message sent, thank you! I\'ll get back to you soon.';
+      document.getElementById('contactForm').reset();
+    }else{
+      fmsg.style.color='var(--gold)';fmsg.textContent=lang==='fr'?'Erreur d\'envoi. Réessayez ou écrivez-moi directement.':'Sending error. Try again or email me directly.';
+    }
+  }catch(err){
+    fmsg.style.color='var(--gold)';fmsg.textContent=lang==='fr'?'Erreur réseau. Écrivez-moi directement par email.':'Network error. Please email me directly.';
+  }
+});
+
+
+/* ===== PROJECT MODAL DATA ===== */
+const PROJECTS={
+  eny:{
+    fr:{eyebrow:"2026 · Stage — Casablanca (full remote)",badge:"App métier B2B",name:"ENY Project Dashboard",
+      tag:"SaaS / ERP de gestion de projets & de staffing pour cabinet de conseil",
+      ctx:"Mon cabinet de conseil avait besoin d'un outil unique pour piloter projets, temps et budgets, là où plusieurs outils dispersés étaient utilisés. J'ai développé l'application <b>seul</b>, du modèle de données jusqu'au déploiement.",
+      role:"Conception de l'architecture <b>API-First</b> (Symfony 7 / API Platform), du front React, du suivi du temps façon Clockify et du calcul automatique des budgets à partir des taux horaires. Mise en place de la sécurité (<b>JWT + 2FA</b>), du parsing de CV par IA pour le staffing, et optimisation du SEO du site de l'entreprise.",
+      caps:["Tableau de bord financier — facturation & rentabilité","Estimation de projet assistée par IA (Gemini)","Feuille de temps — saisie & validation des heures"]},
+    en:{eyebrow:"2026 · Internship — Casablanca (full remote)",badge:"B2B business app",name:"ENY Project Dashboard",
+      tag:"SaaS / ERP for project management & staffing in a consulting firm",
+      ctx:"The consulting firm needed a single tool to manage projects, time and budgets, replacing several scattered tools. I built the application <b>on my own</b>, from the data model to deployment.",
+      role:"Designed the <b>API-First</b> architecture (Symfony 7 / API Platform), the React front end, Clockify-style time tracking and automatic budget calculation from hourly rates. Implemented security (<b>JWT + 2FA</b>), AI-powered CV parsing for staffing, and optimized the company website's SEO.",
+      caps:["Financial dashboard — billing & profitability","AI-assisted project estimation (Gemini)","Timesheet — time entry & validation"]},
+    stack:["Symfony 7","API Platform","React","Redux Toolkit","MySQL","Docker / DDEV","JWT + 2FA","Google Gemini API","Recharts"],
+    metrics:[["1","fr:Développeur (solo)|en:Developer (solo)"],["2FA","fr:Sécurité JWT|en:JWT security"],["IA","fr:Parsing de CV|en:CV parsing"],["∞","fr:Budgets temps réel|en:Real-time budgets"]],
+    images:[["assets/eny-facturation.jpg","fr:Tableau de bord financier (facturation)|en:Financial dashboard (billing)"],
+            ["assets/eny-estimation-ia.jpg","fr:Module d'estimation par IA|en:AI estimation module"],
+            ["assets/eny-timesheet.jpg","fr:Feuille de temps|en:Timesheet"]]
+  },
+  weave:{
+    fr:{eyebrow:"2026 · Projet IUT — Lead Developer",badge:"Primé — Meilleur prototype",name:"WEAVE",
+      tag:"Application d'aide au quotidien pour les personnes âgées",
+      ctx:"Projet d'équipe à l'IUT : concevoir une solution numérique réellement utilisable par des personnes âgées, sur un sujet où l'accessibilité prime sur la technique. Le prototype a été <b>élu meilleur de la promotion 2026</b>.",
+      role:"En tant que <b>Lead Developer</b>, j'ai porté l'architecture full-stack et coordonné l'équipe : suivi des médicaments, planning et liste de courses, autour d'une interface ergonomique pensée pour des seniors (gros contrastes, parcours simplifiés).",
+      caps:["Tableau de bord WEAVE — vue aidant","Architecture technique (Front / Back / Data)","Pipeline CI/CD & infrastructure"]},
+    en:{eyebrow:"2026 · IUT project — Lead Developer",badge:"Awarded — Best prototype",name:"WEAVE",
+      tag:"Daily-living assistance app for elderly people",
+      ctx:"An IUT team project: design a digital solution genuinely usable by elderly people, on a topic where accessibility matters more than raw tech. The prototype was <b>voted best of the 2026 cohort</b>.",
+      role:"As <b>Lead Developer</b>, I owned the full-stack architecture and coordinated the team: medication tracking, planning and shopping lists, around an ergonomic interface designed for seniors (high contrast, simplified flows).",
+      caps:["WEAVE dashboard — helper view","Technical architecture (Front / Back / Data)","CI/CD pipeline & infrastructure"]},
+    stack:["HTML","CSS","PHP","JavaScript","UI/UX seniors","Travail d'équipe"],
+    metrics:[["1ᵉʳ","fr:Meilleur prototype|en:Best prototype"],["Lead","fr:Rôle développeur|en:Developer role"],["3","fr:Modules clés|en:Key modules"],["A11y","fr:Conçu pour seniors|en:Built for seniors"]],
+    images:[["assets/weave-dashboard.png","fr:Tableau de bord WEAVE|en:WEAVE dashboard"],
+            ["assets/weave-architecture.png","fr:Architecture technique|en:Technical architecture"],
+            ["assets/weave-cicd.png","fr:Pipeline CI/CD & infrastructure|en:CI/CD pipeline & infrastructure"]]
+  },
+  carnet:{
+    fr:{eyebrow:"2025 · SAE S4 — IUT2 Grenoble · Chef de projet",badge:"Refonte qualité · équipe de 6",name:"Carnet de suivi de stage",
+      tag:"Refonte qualité, conteneurisation Docker & tests E2E d'une application existante",
+      ctx:"Projet SAE S4 du BUT Informatique : améliorer la <b>qualité et les performances</b> d'une application existante de gestion des stages, sans recréer son périmètre fonctionnel. L'application était initialement instable (crashs Android, base non normalisée, environnement VM lourd).",
+      role:"<b>Chef de projet</b> d'une équipe de 6 développeurs. Responsable de la conteneurisation Docker, de la rétroconception du modèle relationnel, des tests UI Cypress sur le back-office Symfony, et de la coordination via Linear (Kanban, lien Issues–Branches Git).<br><br><b>Réalisations :</b> conteneurisation Docker complète (3 services : PostgreSQL 18, PHP-FPM 8.4, Nginx via docker-compose, suppression de la VM monolithique) • refonte du schéma en 3ᵉ forme normale (atomisation des rôles, clés composites) • tests E2E Cypress sur le back-office • pilotage sur Linear (Kanban, traçabilité Issue–Branche–Commit). Résultat : application stable, déploiement reproductible en une commande, base prête pour une chaîne CI/CD GitLab.",
+      caps:["Architecture Docker, normalisation 3NF & tests E2E"]},
+    en:{eyebrow:"2025 · SAE S4 — IUT2 Grenoble · Project lead",badge:"Quality refactor · team of 6",name:"Internship Logbook",
+      tag:"Quality refactor, Docker containerization & E2E testing of an existing app",
+      ctx:"BUT Computer Science SAE S4 project: improve the <b>quality and performance</b> of an existing internship-management app without recreating its functional scope. The app was initially unstable (Android crashes, unnormalized database, heavy VM environment).",
+      role:"<b>Project lead</b> of a 6-developer team. Responsible for Docker containerization, reverse-engineering the relational model, Cypress UI tests on the Symfony back office, and coordination via Linear (Kanban, Issue–Git branch linking).<br><br><b>Achievements:</b> full Docker containerization (3 services: PostgreSQL 18, PHP-FPM 8.4, Nginx via docker-compose, monolithic VM removed) • schema refactor to 3rd normal form (atomized roles, composite keys) • Cypress E2E tests on the back office • project steering on Linear (Kanban, Issue–Branch–Commit traceability). Result: stable app, reproducible one-command deployment, ready for a GitLab CI/CD pipeline.",
+      caps:["Docker architecture, 3NF normalization & E2E tests"]},
+    stack:["Symfony 7","PostgreSQL 18","Docker / Compose","Android","Cypress","K-Means","Linear","GitLab"],
+    metrics:[["6","fr:Dévs encadrés|en:Devs led"],["3","fr:Services Docker|en:Docker services"],["3NF","fr:Base normalisée|en:Normalized DB"],["E2E","fr:Tests Cypress|en:Cypress tests"]],
+    images:[["assets/carnet-architecture.svg","fr:Architecture Docker, 3NF & tests E2E|en:Docker architecture, 3NF & E2E"]]
+  },
+  ml:{
+    fr:{eyebrow:"2026 · Machine Learning",badge:"Précision 96%",name:"Classification de Dépêches",
+      tag:"Classification automatique d'articles de presse par traitement du langage naturel",
+      ctx:"Développement d'un système de classification automatique d'articles de presse utilisant des techniques de <b>traitement du langage naturel</b>. Le projet implémente une approche par sacs de mots avec validation croisée.",
+      role:"Conception complète de l'architecture et du pipeline ML. Implémentation de l'algorithme <b>TF-IDF</b> pour la vectorisation des textes et optimisation des hyperparamètres <b>KNN</b>. Résultats : précision moyenne de <b>96 %</b> sur l'ensemble de test, temps de traitement &lt; 200 ms par article, classifieur opérationnel sur 15+ catégories.",
+      caps:[]},
+    en:{eyebrow:"2026 · Machine Learning",badge:"96% accuracy",name:"News Dispatch Classification",
+      tag:"Automatic classification of press articles using natural language processing",
+      ctx:"Development of an automatic classification system for press articles using <b>natural language processing</b> techniques. The project implements a bag-of-words approach with cross-validation.",
+      role:"Full design of the architecture and ML pipeline. Implemented the <b>TF-IDF</b> algorithm for text vectorization and tuned the <b>KNN</b> hyperparameters. Results: <b>96%</b> average accuracy on the test set, processing time &lt; 200 ms per article, classifier operational across 15+ categories.",
+      caps:[]},
+    stack:["Java","NLP","TF-IDF","KNN","Validation croisée"],
+    metrics:[["96%","fr:Précision moyenne|en:Average accuracy"],["<200ms","fr:Par article|en:Per article"],["15+","fr:Catégories|en:Categories"],["TF-IDF","fr:+ KNN|en:+ KNN"]],
+    bars:{title:"fr:Précision par catégorie|en:Accuracy by category",
+      rows:[["Sport",98],["fr:Politique|en:Politics",97],["fr:Culture|en:Culture",95],["fr:Sciences|en:Science",96],["fr:Économie|en:Economy",94],["fr:International|en:International",99]],
+      avg:["fr:Moyenne|en:Average",96]},
+    images:[]
+  }
+};
+
+function pick(s){ // "fr:..|en:.." -> current lang
+  if(typeof s!=='string'||s.indexOf('fr:')!==0)return s;
+  const m=s.match(/^fr:(.*)\|en:(.*)$/s);
+  return m?(lang==='fr'?m[1]:m[2]):s;
+}
+function openModal(key){
+  const p=PROJECTS[key]; if(!p)return;
+  const d=lang==='fr'?p.fr:p.en;
+  const lblCtx=lang==='fr'?'Contexte':'Context';
+  const lblRole=lang==='fr'?'Mon rôle':'My role';
+  const lblImg=lang==='fr'?'Aperçus':'Screenshots';
+  let html='<div class="modal-eyebrow"><span>'+d.eyebrow+'</span><span class="feat-badge"><span class="star">✦</span> '+d.badge+'</span></div>';
+  html+='<h2>'+d.name+'</h2><div class="m-tag">'+d.tag+'</div>';
+  html+='<div class="m-stack">'+p.stack.map(s=>'<span>'+s+'</span>').join('')+'</div>';
+  html+='<div class="m-metrics">'+p.metrics.map(m=>'<div class="m-metric"><div class="mn">'+m[0]+'</div><div class="ml">'+pick(m[1])+'</div></div>').join('')+'</div>';
+  html+='<div class="m-label">'+lblCtx+'</div><div class="m-txt">'+d.ctx+'</div>';
+  html+='<div class="m-label">'+lblRole+'</div><div class="m-txt">'+d.role+'</div>';
+  if(p.bars){
+    html+='<div class="m-label">'+pick(p.bars.title)+'</div><div class="m-bars">';
+    p.bars.rows.forEach(r=>{
+      html+='<div class="m-bar-row"><span class="lbl">'+pick(r[0])+'</span><div class="m-bar-track"><div class="m-bar-fill" style="width:'+r[1]+'%"></div></div><span class="pct">'+r[1]+'%</span></div>';
+    });
+    if(p.bars.avg){
+      html+='<div class="m-bar-row avg"><span class="lbl">'+pick(p.bars.avg[0])+'</span><div class="m-bar-track"><div class="m-bar-fill" style="width:'+p.bars.avg[1]+'%;background:var(--green)"></div></div><span class="pct" style="color:var(--green)">'+p.bars.avg[1]+'%</span></div>';
+    }
+    html+='</div>';
+  }
+  if(p.images.length){
+    html+='<div class="m-label">'+lblImg+'</div><div class="m-gallery">';
+    p.images.forEach(im=>{
+      const full=p.images.length%2!==0 && p.images.indexOf(im)===p.images.length-1 ? ' full':'';
+      html+='<div class="m-fig'+full+'" data-img="'+im[0]+'"><img src="'+im[0]+'" alt="'+pick(im[1])+'" loading="lazy"><div class="cap">'+pick(im[1])+'</div></div>';
+    });
+    html+='</div>';
+  }
+  document.getElementById('modalBody').innerHTML=html;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('.pcard').forEach(c=>c.addEventListener('click',()=>openModal(c.getAttribute('data-project'))));
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target.id==='modalOverlay')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeLightbox();}});
+// tilt glow on compact cards
+document.querySelectorAll('.pcard[data-tilt]').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');}));
+
+/* ===== LIGHTBOX ===== */
+function openLightbox(src,alt){const lb=document.getElementById('lightbox');document.getElementById('lightboxImg').src=src;document.getElementById('lightboxImg').alt=alt||'';lb.classList.add('open');}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
+document.getElementById('modalBody').addEventListener('click',e=>{const f=e.target.closest('.m-fig');if(f){openLightbox(f.getAttribute('data-img'),f.querySelector('img').alt);}});
+document.getElementById('lightbox').addEventListener('click',closeLightbox);
+document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
+
+
+applyLang();
+</script>
+</body>
+</html>
